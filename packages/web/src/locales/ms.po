@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "POT-Creation-Date: 2026-10-16 20:39+0100\n"
-"PO-Revision-Date: 2026-12-20 21:52+0000\n"
+"PO-Revision-Date: 2026-12-23 16:21+0000\n"
 "Last-Translator: AOIsama <aoisama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Malay <https://hosted.weblate.org/projects/aiostreams/web-app/ms/>\n"
 "Language: ms\n"
@@ -2493,7 +2493,7 @@ msgstr "Besar"
 
 #: src/app/settings/interface.tsx
 msgid "Larger, for reading from across the room and moving around with a remote or controller. Automatic uses it on TVs and games consoles. The app reloads to change it."
-msgstr ""
+msgstr "Lebih besar, untuk dibaca dari jauh dan dinavigasi menggunakan alat kawalan jauh atau pengawal. Tetapan Automatik akan menggunakannya pada TV dan konsol permainan. Aplikasi akan dimuat semula untuk menukarnya."
 
 #: src/app/live-tv/_components/channel-details.tsx
 #: src/components/shell/new-app-notice.tsx
@@ -3208,9 +3208,8 @@ msgid "Older ones wait for the server instead. Without a connection, everything 
 msgstr "Item lebih lama akan menunggu pelayan. Tanpa sambungan, semua yang disimpan akan dipaparkan."
 
 #: src/app/settings/interface.tsx
-#, fuzzy
 msgid "On"
-msgstr "Buka"
+msgstr "Aktif"
 
 #: src/features/party/in-party.tsx
 msgid "on {relay}"
@@ -5842,9 +5841,8 @@ msgid "Turns it on or off for what is playing."
 msgstr "Hidupkan atau matikannya untuk kandungan yang sedang dimainkan."
 
 #: src/app/settings/interface.tsx
-#, fuzzy
 msgid "TV layout"
-msgstr "Susun atur episod"
+msgstr "Susun atur TV"
 
 #: src/app/settings/cache.tsx
 msgid "Two weeks"
