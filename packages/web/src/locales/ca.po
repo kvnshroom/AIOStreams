@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "POT-Creation-Date: 2026-10-16 20:39+0100\n"
-"PO-Revision-Date: 2026-12-23 16:21+0000\n"
+"PO-Revision-Date: 2026-12-23 18:25+0000\n"
 "Last-Translator: Enric Pagès i Gassull <enpaga@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/aiostreams/web-app/ca/>\n"
 "Language: ca\n"
@@ -49,9 +49,8 @@ msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, one {# segon} other {# segons}}"
 
 #: src/features/player/options.tsx
-#, fuzzy
 msgid "{count, plural, one {# subtitle} other {# subtitles}}"
-msgstr "{count, plural, one {# títol} other {# títols}}"
+msgstr "{count, plural, one {# subtítol} other {# subtítols}}"
 
 #: src/features/playlists/playlists.tsx
 msgid "{count, plural, one {# title} other {# titles}}"
@@ -162,9 +161,8 @@ msgid "{key} is taken by {taken}"
 msgstr "{key} està en ús per {taken}"
 
 #: src/components/filter-bar.tsx
-#, fuzzy
 msgid "{label}: {shown}"
-msgstr "Ara: {shown}"
+msgstr "{label}: {shown}"
 
 #: src/app/downloads/page.tsx src/app/home/page.tsx
 #: src/app/live-tv/_components/channel-details.tsx
@@ -235,9 +233,8 @@ msgid "{network} (not connected)"
 msgstr "{network} (no connectat)"
 
 #: src/components/media/episodes.tsx
-#, fuzzy
 msgid "{number}. {name}"
-msgstr "Elimina {name}"
+msgstr "{number}. {name}"
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "{off} off"
@@ -345,9 +342,8 @@ msgstr "{up} ({uploaded} en total)"
 
 #. Each {name} is written in the player link as it is here.
 #: src/app/settings/player.tsx
-#, fuzzy
 msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {srt} the one your settings start with, as SRT, {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
-msgstr "{url} és l'adreça del flux, {encodedUrl} la mateixa adreça codificada a URL, {scheme} el seu esquema, {filename} el nom del fitxer, {subtitles} cada subtítol extern (els seus paràmetres es repeteixen per fitxer), {title} el títol amb l'episodi, {position} el segon de l'inici, ({positionMs} en mil·lisegons), i {returnUrl} un enllaç de tornada aquí per a un reproducció que informi del punt on s'atura. Els valors diferents de {url} estan codificats a URL. Després d'intent://. {url} va sense el seu esquema."
+msgstr "{url} és l'adreça del flux, {encodedUrl} la mateixa adreça codificada a URL, {scheme} el seu esquema, {filename} el nom del fitxer, {subtitles} cada subtítol extern (els seus paràmetres es repeteixen per fitxer), {srt} l'inicial, com a SRT, {title} el títol amb l'episodi, {position} el segon d'inici, ({positionMs} en mil·lisegons), i {returnUrl} un enllaç de tornada aquí per a un reproducció que informi del punt on s'atura. Els valors diferents de {url} estan codificats a URL. Després d'intent://. {url} va sense el seu esquema."
 
 #: src/app/settings/streaming.tsx
 msgid "{used} of what was played, kept so it plays again without downloading. Clearing waits until nothing is playing."
@@ -702,9 +698,8 @@ msgid "Always shows subtitles, in your language when the version has them."
 msgstr "Mostra sempre els subtítols, en el teu idioma quan la versió els tingui."
 
 #: src/app/settings/audio.tsx
-#, fuzzy
 msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
-msgstr "La pista d'àudio que esculls mentre mires una sèrie estableix l'idioma per als altres episodis. Si esculls el que reproduiria la configuració superior s'oblidarà."
+msgstr "La pista d'àudio que escullis tornarà a sonar el proper cop que miris aquest títol, i als altres episodis de la sèrie. Si esculls el que reproduiria la configuració superior s'oblidarà."
 
 #: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
 msgid "Android app"
@@ -1148,9 +1143,8 @@ msgstr "Escull una versió"
 
 #: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
-#, fuzzy
 msgid "Choose episodes"
-msgstr "Amaga episodis"
+msgstr "Escull els episodis"
 
 #: src/app/settings/cache.tsx src/app/settings/streaming.tsx
 msgid "Clear"
@@ -1281,9 +1275,8 @@ msgid "Continue watching"
 msgstr "Continuar mirant"
 
 #: src/lib/format.ts
-#, fuzzy
 msgid "Continuing"
-msgstr "Continua"
+msgstr "Continuant"
 
 #: src/app/settings/player.tsx
 msgid "Controls"
@@ -1823,13 +1816,12 @@ msgid "Edit"
 msgstr "Edita"
 
 #: src/features/player/options.tsx
-#, fuzzy
 msgid "Embedded"
-msgstr "Afegit"
+msgstr "Integrat"
 
 #: src/lib/format.ts
 msgid "Ended"
-msgstr ""
+msgstr "Acabat"
 
 #: src/features/player/controls.tsx
 msgid "Ends at {endsAt}"
@@ -1943,7 +1935,7 @@ msgstr "Exporta"
 
 #: src/features/player/options.tsx
 msgid "External"
-msgstr ""
+msgstr "Extern"
 
 #: src/app/settings/interface.tsx
 msgid "Fade"
@@ -3629,11 +3621,11 @@ msgstr "Escull la versió per descarregar."
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to start: an episode or a whole season"
-msgstr ""
+msgstr "Escull on començar: un episodi o la temporada sencera"
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
-msgstr ""
+msgstr "Escull on parar"
 
 #: src/app/settings/player.tsx src/features/player/options.tsx
 #: src/lib/input/actions.ts
@@ -3896,7 +3888,7 @@ msgstr ""
 
 #: src/app/settings/about.tsx
 msgid "Plays the video."
-msgstr ""
+msgstr "Reprodueix el vídeo."
 
 #: src/features/remote/remote-sheet.tsx
 msgid "Position"
@@ -3964,15 +3956,15 @@ msgstr "Episodi anterior"
 
 #: src/app/calendar/page.tsx
 msgid "Previous month"
-msgstr ""
+msgstr "Mes anterior"
 
 #: src/lib/input/keys.ts
 msgid "Previous track"
-msgstr ""
+msgstr "Pista anterior"
 
 #: src/app/trailer/page.tsx src/features/player/controls.tsx
 msgid "Previous trailer"
-msgstr ""
+msgstr "Tràiler anterior"
 
 #: src/lib/streams/index.ts
 msgid "Problem"
@@ -3995,9 +3987,8 @@ msgid "QR code"
 msgstr "Codi QR"
 
 #: src/features/party/in-party.tsx
-#, fuzzy
 msgid "QR code of the invite"
-msgstr "Codi o enllaç d'invitació"
+msgstr "Codi QR de l'invitació"
 
 #: src/components/shell/new-app-notice.tsx
 msgid "QR code of the page with the new app"
@@ -4144,9 +4135,8 @@ msgid "Released"
 msgstr "Estrenat"
 
 #: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
-#, fuzzy
 msgid "Remember picks"
-msgstr "Recorda les eleccions per sèrie"
+msgstr "Recorda les eleccions"
 
 #: src/app/live-tv/_components/channel-details.tsx
 msgid "Remind me"
@@ -4314,70 +4304,70 @@ msgstr "Reprèn des de {resumeAt}"
 
 #: src/features/player/options.tsx
 msgid "Retimed and synced automatically"
-msgstr ""
+msgstr "Recomptat i sincronitzat automàticament"
 
 #: src/lib/i18n.ts
 msgid "Retry"
-msgstr ""
+msgstr "Reintenta"
 
 #: src/features/remote/remote-sheet.tsx src/lib/input/keys.ts
 msgid "Rewind"
-msgstr ""
+msgstr "Rebobina"
 
 #: src/lib/input/actions.ts
 msgid "Right"
-msgstr ""
+msgstr "Dreta"
 
 #: src/app/settings/browsing.tsx
 msgid "Rotates through featured titles"
-msgstr ""
+msgstr "Volta entre els títols destacats"
 
 #: src/components/media/scores.tsx
 msgid "Rotten Tomatoes audience"
-msgstr ""
+msgstr "Audiència de Rotten Tomatoes"
 
 #: src/app/settings/browsing.tsx
 msgid "Row"
-msgstr ""
+msgstr "Fila"
 
 #: src/app/settings/cache.tsx
 msgid "Rows, catalogs and the calendar."
-msgstr ""
+msgstr "Files, catàlegs i el calendari."
 
 #: src/lib/streams/index.ts
 msgid "Running short of data"
-msgstr ""
+msgstr "S'estan acabant les dades disponibles"
 
 #: src/features/player/options.tsx
 msgid "Runs at a different speed to the video"
-msgstr ""
+msgstr "Reprodueix a una velocitat diferent que la del vídeo"
 
 #: src/components/media/sort-picker.tsx
 msgid "Runtime"
-msgstr ""
+msgstr "Durada"
 
 #. A season and episode number, as in S01E04
 #: src/lib/format.ts
 msgid "S{s}E{e}"
-msgstr ""
+msgstr "T{s}E{e}"
 
 #: src/lib/hosts/tv-app.ts
 msgid "Samsung TV app"
-msgstr ""
+msgstr "Aplicació per a Samsung TV"
 
 #: src/app/settings/subtitles.tsx
 msgid "Sans serif"
-msgstr ""
+msgstr "Sans-serif"
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/player.tsx src/app/settings/streaming.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Save"
-msgstr ""
+msgstr "Desa"
 
 #: src/app/settings/cache.tsx
 msgid "Save account and server"
-msgstr ""
+msgstr "Desa el compte i servidor"
 
 #: src/app/settings/cache.tsx
 msgid "Save activity"
@@ -4389,7 +4379,7 @@ msgstr "Desa el material gràfic"
 
 #: src/app/settings/cache.tsx
 msgid "Save home and libraries"
-msgstr ""
+msgstr "Desa la pàgina d'inici i les llibreries"
 
 #: src/components/shell/crash-report.tsx
 msgid "Save report"
