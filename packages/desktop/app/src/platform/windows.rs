@@ -19,8 +19,9 @@ use windows_sys::Win32::Foundation::{
 };
 use windows_sys::Win32::Globalization::{GetLocaleInfoEx, LOCALE_SSHORTTIME};
 use windows_sys::Win32::Graphics::Gdi::{
-    BLACK_BRUSH, CreateRoundRectRgn, GetMonitorInfoW, GetStockObject, MONITOR_DEFAULTTONEAREST,
-    MONITORINFO, MonitorFromWindow, SetWindowRgn,
+    BLACK_BRUSH, CreateRoundRectRgn, ExcludeClipRect, FillRect, GetMonitorInfoW, GetStockObject,
+    GetWindowDC, MONITOR_DEFAULTTONEAREST, MONITORINFO, MapWindowPoints, MonitorFromWindow,
+    ReleaseDC, SetWindowOrgEx, SetWindowRgn,
 };
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, LoadLibraryW};
@@ -42,12 +43,12 @@ use windows_sys::Win32::UI::Shell::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, FindWindowExW, FindWindowW, GetClientRect, GetCursorPos,
-    GetParent, GetWindowRect, HWND_BOTTOM, HWND_MESSAGE, HWND_TOP, IsIconic, KillTimer,
+    GetParent, GetWindowRect, HWND_BOTTOM, HWND_MESSAGE, HWND_TOP, IsIconic, IsZoomed, KillTimer,
     MB_ICONERROR, MB_OK, MessageBoxW, RegisterClassW, SMTO_ABORTIFHUNG, SW_RESTORE, SW_SHOWNORMAL,
     SWP_NOACTIVATE, SWP_NOSIZE, SendMessageTimeoutW, SetForegroundWindow, SetTimer, SetWindowPos,
     ShowWindow, WM_CAPTURECHANGED, WM_COPYDATA, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE,
-    WM_SIZING, WM_TIMER, WMSZ_BOTTOM, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WNDCLASSW, WS_CHILD,
-    WS_VISIBLE,
+    WM_NCACTIVATE, WM_NCPAINT, WM_SIZING, WM_TIMER, WMSZ_BOTTOM, WMSZ_TOP, WMSZ_TOPLEFT,
+    WMSZ_TOPRIGHT, WNDCLASSW, WS_CHILD, WS_VISIBLE,
 };
 
 mod super_resolution;
@@ -603,6 +604,44 @@ fn fit_aspect(hwnd: HWND, rect: &mut RECT, edge: u32, aspect: f64) {
             rect.top = rect.bottom - frame.1 - (width / aspect).round() as i32;
         }
         _ => rect.bottom = rect.top + frame.1 + (width / aspect).round() as i32,
+    }
+}
+
+const FRAME_SUBCLASS: usize = 2;
+
+/// The system paints white the line a maximized window leaves free for an auto-hidden taskbar.
+pub fn keep_frame_black(window: &Window) {
+    unsafe {
+        SetWindowSubclass(window.hwnd() as HWND, Some(frame_proc), FRAME_SUBCLASS, 0);
+    }
+}
+
+unsafe extern "system" fn frame_proc(
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+    _id: usize,
+    _data: usize,
+) -> LRESULT {
+    let result = unsafe { DefSubclassProc(hwnd, msg, wparam, lparam) };
+    if matches!(msg, WM_NCPAINT | WM_NCACTIVATE) && unsafe { IsZoomed(hwnd) } != 0 {
+        fill_frame(hwnd);
+    }
+    result
+}
+
+fn fill_frame(hwnd: HWND) {
+    let (mut outer, mut inner) = (RECT::default(), RECT::default());
+    unsafe {
+        GetWindowRect(hwnd, &mut outer);
+        GetClientRect(hwnd, &mut inner);
+        MapWindowPoints(hwnd, std::ptr::null_mut(), (&raw mut inner).cast(), 2);
+        let dc = GetWindowDC(hwnd);
+        SetWindowOrgEx(dc, outer.left, outer.top, std::ptr::null_mut());
+        ExcludeClipRect(dc, inner.left, inner.top, inner.right, inner.bottom);
+        FillRect(dc, &outer, GetStockObject(BLACK_BRUSH));
+        ReleaseDC(hwnd, dc);
     }
 }
 
