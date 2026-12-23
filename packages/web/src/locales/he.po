@@ -48,6 +48,11 @@ msgstr "{count, plural, one {מארז אחד} two {שני מארזים} other {#
 msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, one {שנייה אחת} two {שתי שניות} other {# שניות}}"
 
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "{count, plural, one {# subtitle} other {# subtitles}}"
+msgstr "{count, plural, one {כותר אחד} two {# כותרים} other {# כותרים}}"
+
 #: src/features/playlists/playlists.tsx
 msgid "{count, plural, one {# title} other {# titles}}"
 msgstr "{count, plural, one {כותר אחד} two {# כותרים} other {# כותרים}}"
@@ -90,6 +95,7 @@ msgstr "{episodeCount, plural, one {נצפה פרק אחד} two {נצפו # פר
 
 #: src/app/downloads/page.tsx src/app/history/page.tsx
 #: src/app/item/_components/seasons.tsx
+#: src/features/downloads/choose-episodes.tsx
 msgid "{episodeCount, plural, one {# episode} other {# episodes}}"
 msgstr "{episodeCount, plural, one {פרק אחד} two {# פרקים} other {# פרקים}}"
 
@@ -155,7 +161,13 @@ msgstr "{inProgress, plural, one {פריט אחד בצפייה} two {# פריט�
 msgid "{key} is taken by {taken}"
 msgstr "המקש {key} כבר משמש עבור {taken}"
 
-#: src/app/downloads/page.tsx src/app/live-tv/_components/channel-details.tsx
+#: src/components/filter-bar.tsx
+#, fuzzy
+msgid "{label}: {shown}"
+msgstr "כעת: {shown}"
+
+#: src/app/downloads/page.tsx src/app/home/page.tsx
+#: src/app/live-tv/_components/channel-details.tsx
 #: src/components/media/card-preview.tsx src/components/media/episodes.tsx
 msgid "{left} left"
 msgstr "נותרו {left}"
@@ -221,6 +233,11 @@ msgstr "הפריט {name} הוסר מאתר הקהילה ולכן אינו פע�
 #: src/app/settings/streaming.tsx
 msgid "{network} (not connected)"
 msgstr "{network} (אין חיבור)"
+
+#: src/components/media/episodes.tsx
+#, fuzzy
+msgid "{number}. {name}"
+msgstr "{name} שלך"
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "{off} off"
@@ -328,7 +345,8 @@ msgstr "{up} (הועלו {uploaded} בסך הכול)"
 
 #. Each {name} is written in the player link as it is here.
 #: src/app/settings/player.tsx
-msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
+#, fuzzy
+msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {srt} the one your settings start with, as SRT, {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
 msgstr "{url} היא כתובת ההזרמה, {encodedUrl} היא אותה הכתובת בקידוד URL, ‏{scheme} היא הסכמה שלה, {filename} הוא שם הקובץ, {subtitles} הן כל כתוביות חיצוניות (הפרמטר חוזר עבור כל קובץ), {title} הוא הכותר עם הפרק, {position} היא שניית ההתחלה ({positionMs} באלפיות שנייה), ו-{returnUrl} הוא קישור חזרה לכאן עבור נגן שמדווח היכן נעצר. כל הערכים מלבד {url} מקודדים בקידוד URL. אחרי intent://, יש לציין את {url} ללא הסכמה שלה."
 
 #: src/app/settings/streaming.tsx
@@ -577,7 +595,7 @@ msgstr "הוספה לרשימת צפייה"
 msgid "Add to this playlist"
 msgstr "הוספה לרשימת הצפייה הזאת"
 
-#: src/features/community/browser.tsx
+#: src/features/community/browser.tsx src/features/player/options.tsx
 msgid "Added"
 msgstr "נוסף"
 
@@ -684,7 +702,8 @@ msgid "Always shows subtitles, in your language when the version has them."
 msgstr "הצגת כתוביות תמיד, בשפה שלך אם הן זמינות בגרסה."
 
 #: src/app/settings/audio.tsx
-msgid "An audio track you pick while watching a show sets the language for its other episodes. Picking what the settings above would play forgets it."
+#, fuzzy
+msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
 msgstr "בחירת שפת שמע במהלך צפייה בסדרה תחול גם על שאר הפרקים. כדי לאפס את הבחירה לסדרה, יש לבחור בשפה שנקבעה כברירת מחדל בהגדרות שלמעלה."
 
 #: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
@@ -1127,6 +1146,12 @@ msgstr "בחירת שרת"
 msgid "Choose a version"
 msgstr "בחירת גרסה"
 
+#: src/features/downloads/choose-episodes.tsx
+#: src/features/downloads/download-button.tsx
+#, fuzzy
+msgid "Choose episodes"
+msgstr "הצגת פרקים"
+
 #: src/app/settings/cache.tsx src/app/settings/streaming.tsx
 msgid "Clear"
 msgstr "ניקוי"
@@ -1254,6 +1279,11 @@ msgstr "המשך"
 #: src/features/player/next-episode.tsx
 msgid "Continue watching"
 msgstr "המשך צפייה"
+
+#: src/lib/format.ts
+#, fuzzy
+msgid "Continuing"
+msgstr "המשך"
 
 #: src/app/settings/player.tsx
 msgid "Controls"
@@ -1699,6 +1729,7 @@ msgstr "למטה"
 
 #: src/app/item/_components/actions.tsx src/app/settings/about.tsx
 #: src/components/media/item-menu.tsx
+#: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
 #: src/features/versions/version-list.tsx src/lib/streams/index.ts
 msgid "Download"
@@ -1790,6 +1821,15 @@ msgstr "כל מסנן מוצג כתגית מעל רשימת הגרסאות. הח
 #: src/app/settings/_components/version-settings.tsx
 msgid "Edit"
 msgstr "עריכה"
+
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "Embedded"
+msgstr "נוסף"
+
+#: src/lib/format.ts
+msgid "Ended"
+msgstr ""
 
 #: src/features/player/controls.tsx
 msgid "Ends at {endsAt}"
@@ -1900,6 +1940,10 @@ msgstr "ExoPlayer, שצורך פחות סוללה, ו-mpv לווידאו שאי�
 #: src/app/history/page.tsx
 msgid "Export"
 msgstr "ייצוא"
+
+#: src/features/player/options.tsx
+msgid "External"
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "Fade"
@@ -3117,10 +3161,10 @@ msgstr "שום דבר אינו מתנגן שם."
 msgid "Nothing marked as a favourite yet."
 msgstr "עדיין אין פריטים שסומנו כמועדפים."
 
-#: src/app/discover/page.tsx src/app/live-tv/page.tsx
 #: src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/audio.tsx
 #: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/components/option-menu.tsx
 msgid "Nothing matches."
 msgstr "אין תוצאות תואמות."
 
@@ -3582,6 +3626,14 @@ msgstr "יש לבחור את השורה שנשמעה ב-{heardAt}."
 #: src/features/versions/version-list.tsx
 msgid "Pick the version to download."
 msgstr "יש לבחור את הגרסה להורדה."
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to start: an episode or a whole season"
+msgstr ""
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to stop"
+msgstr ""
 
 #: src/app/settings/player.tsx src/features/player/options.tsx
 #: src/lib/input/actions.ts
@@ -4091,7 +4143,8 @@ msgid "Released"
 msgstr "יצא לאור"
 
 #: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
-msgid "Remember picks per show"
+#, fuzzy
+msgid "Remember picks"
 msgstr "שמירת העדפות לכל סדרה"
 
 #: src/app/live-tv/_components/channel-details.tsx
@@ -4409,11 +4462,10 @@ msgstr "SDH"
 msgid "SDH, with sounds described"
 msgstr "כתוביות לכבדי שמיעה, עם תיאור צלילים (SDH)"
 
-#: src/app/discover/page.tsx src/app/search/page.tsx
-#: src/app/settings/_components/licenses.tsx
+#: src/app/search/page.tsx src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
-#: src/components/shell/layout.tsx src/features/community/browser.tsx
-#: src/lib/input/actions.ts
+#: src/components/option-menu.tsx src/components/shell/layout.tsx
+#: src/features/community/browser.tsx src/lib/input/actions.ts
 msgid "Search"
 msgstr "חיפוש"
 
@@ -4445,8 +4497,13 @@ msgstr "חיפושים"
 msgid "Searching"
 msgstr "מתבצע חיפוש"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Season {season}"
+msgstr "עונה {season}"
+
+#: src/app/item/_components/seasons.tsx
+#, fuzzy
+msgid "Seasons"
 msgstr "עונה {season}"
 
 #: src/components/media/item-menu.tsx
@@ -4885,7 +4942,7 @@ msgstr "רווח"
 msgid "Space to use"
 msgstr "נפח אחסון"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Specials"
 msgstr "פרקים מיוחדים"
 
@@ -4953,6 +5010,11 @@ msgstr "סטריאו"
 #: src/lib/input/keys.ts
 msgid "Stop"
 msgstr "עצירה"
+
+#: src/features/downloads/choose-episodes.tsx
+#, fuzzy
+msgid "Stop choosing"
+msgstr "הפסקת האזנה"
 
 #: src/app/search/page.tsx
 msgid "Stop listening"
@@ -5068,7 +5130,8 @@ msgid "Subtitles the version marks as default or forced, in your language when i
 msgstr "הצגת כתוביות שהגרסה סימנה כברירת מחדל או ככתוביות לקטעים בשפה זרה בלבד. אם הן זמינות בשפה שבחרת, הן יוצגו בשפה הזו."
 
 #: src/app/settings/subtitles.tsx
-msgid "Subtitles you pick or turn off while watching a show stay that way for its other episodes. Picking what the settings above would show forgets it."
+#, fuzzy
+msgid "Subtitles you pick or turn off stay that way the next time you watch that title, and in a show's other episodes. Picking what the settings above would show forgets it."
 msgstr "הבחירה ברצועת כתוביות, או בכיבוי כתוביות, נשמרת גם לשאר פרקי הסדרה. אם הבחירה תואמת את ההגדרות שלמעלה, ההעדפה הנפרדת לסדרה מתאפסת."
 
 #: src/features/player/keys.ts
@@ -5179,6 +5242,11 @@ msgstr "הקשה לביטול הנעילה"
 #: src/features/player/subtitle-sync.tsx
 msgid "Tap when you hear a line and when its subtitle shows, in either order."
 msgstr "יש להקיש פעם אחת כששומעים שורה ופעם נוספת כשהכתובית שלה מופיעה. סדר ההקשות לא משנה."
+
+#. An episode whose title is still to be announced
+#: src/lib/format.ts
+msgid "TBA"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -5493,6 +5561,11 @@ msgstr "שגיאה בנגן הטלוויזיה ({code})"
 #: src/lib/streams/index.ts
 msgid "The usenet servers refused the sign-in"
 msgstr "שרתי Usenet דחו את ההתחברות"
+
+#. Follows "Playback failed:"
+#: src/lib/playback/use-player.ts
+msgid "the version played a short clip instead of the title"
+msgstr ""
 
 #: src/lib/playback/player-choice.ts
 msgid "the video app Android picks"
@@ -5872,7 +5945,7 @@ msgstr "ביטול הסרת הסדרה"
 msgid "Unfinished"
 msgstr "טרם הסתיים"
 
-#: src/lib/playback/controller.ts
+#: src/features/player/options.tsx src/lib/playback/controller.ts
 msgid "Unknown language"
 msgstr "שפה לא ידועה"
 
@@ -6327,7 +6400,8 @@ msgid "Whether the bar at the bottom, and tabs along the top, name each page."
 msgstr "האם הסרגל התחתון והלשוניות העליונות מציגים את שמות הדפים."
 
 #: src/app/settings/interface.tsx
-msgid "Whether the rail names each page only while you're in it, or all the time."
+#, fuzzy
+msgid "Whether the rail names each page only while you're in it, all the time, or never."
 msgstr "האם להציג את שם הדף בסרגל הצד רק כשהדף פתוח, או תמיד."
 
 #: src/app/settings/interface.tsx

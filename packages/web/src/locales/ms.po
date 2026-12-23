@@ -48,6 +48,11 @@ msgstr "{count, plural, one {# pek} other {# pek}}"
 msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, other {# saat}}"
 
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "{count, plural, one {# subtitle} other {# subtitles}}"
+msgstr "{count, plural, other {# tajuk}}"
+
 #: src/features/playlists/playlists.tsx
 msgid "{count, plural, one {# title} other {# titles}}"
 msgstr "{count, plural, other {# tajuk}}"
@@ -90,6 +95,7 @@ msgstr "{episodeCount, plural, other {# episod ditonton}}"
 
 #: src/app/downloads/page.tsx src/app/history/page.tsx
 #: src/app/item/_components/seasons.tsx
+#: src/features/downloads/choose-episodes.tsx
 msgid "{episodeCount, plural, one {# episode} other {# episodes}}"
 msgstr "{episodeCount, plural, other {# episod}}"
 
@@ -155,7 +161,13 @@ msgstr "{inProgress, plural, other {# sedang berlangsung}}"
 msgid "{key} is taken by {taken}"
 msgstr "{key} telah digunakan oleh {taken}"
 
-#: src/app/downloads/page.tsx src/app/live-tv/_components/channel-details.tsx
+#: src/components/filter-bar.tsx
+#, fuzzy
+msgid "{label}: {shown}"
+msgstr "Kini: {shown}"
+
+#: src/app/downloads/page.tsx src/app/home/page.tsx
+#: src/app/live-tv/_components/channel-details.tsx
 #: src/components/media/card-preview.tsx src/components/media/episodes.tsx
 msgid "{left} left"
 msgstr "Baki {left}"
@@ -221,6 +233,11 @@ msgstr "{name} telah diturunkan daripada laman komuniti, jadi ia dimatikan"
 #: src/app/settings/streaming.tsx
 msgid "{network} (not connected)"
 msgstr "{network} (tidak bersambung)"
+
+#: src/components/media/episodes.tsx
+#, fuzzy
+msgid "{number}. {name}"
+msgstr "{name} anda"
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "{off} off"
@@ -328,7 +345,8 @@ msgstr "{up} ({uploaded} keseluruhan)"
 
 #. Each {name} is written in the player link as it is here.
 #: src/app/settings/player.tsx
-msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
+#, fuzzy
+msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {srt} the one your settings start with, as SRT, {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
 msgstr "{url} ialah alamat penstriman, {encodedUrl} ialah alamat yang sama yang dienkodkan URL, {scheme} skemanya, {filename} nama fail, {subtitles} setiap sarikata luaran (parameternya berulang mengikut fail), {title} tajuk berserta episod, {position} saat untuk bermula ({positionMs} dalam milisaat), dan {returnUrl} pautan kembali ke sini untuk pemain yang melaporkan lokasi berhenti. Nilai selain {url} dienkodkan URL. Selepas intent://, {url} berjalan tanpa skemanya."
 
 #: src/app/settings/streaming.tsx
@@ -577,7 +595,7 @@ msgstr "Tambah ke senarai main"
 msgid "Add to this playlist"
 msgstr "Tambah ke senarai main ini"
 
-#: src/features/community/browser.tsx
+#: src/features/community/browser.tsx src/features/player/options.tsx
 msgid "Added"
 msgstr "Ditambah"
 
@@ -684,7 +702,8 @@ msgid "Always shows subtitles, in your language when the version has them."
 msgstr "Sentiasa memaparkan sarikata, dalam bahasa anda apabila versi memilikinya."
 
 #: src/app/settings/audio.tsx
-msgid "An audio track you pick while watching a show sets the language for its other episodes. Picking what the settings above would play forgets it."
+#, fuzzy
+msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
 msgstr "Trek audio yang anda pilih semasa menonton rancangan menetapkan bahasa untuk episod yang lain. Pemilihan tetapan di atas akan melupakannya."
 
 #: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
@@ -1127,6 +1146,12 @@ msgstr "Pilih pelayan"
 msgid "Choose a version"
 msgstr "Pilih versi"
 
+#: src/features/downloads/choose-episodes.tsx
+#: src/features/downloads/download-button.tsx
+#, fuzzy
+msgid "Choose episodes"
+msgstr "Paparkan episod"
+
 #: src/app/settings/cache.tsx src/app/settings/streaming.tsx
 msgid "Clear"
 msgstr "Kosongkan"
@@ -1254,6 +1279,11 @@ msgstr "Teruskan"
 #: src/features/player/next-episode.tsx
 msgid "Continue watching"
 msgstr "Teruskan menonton"
+
+#: src/lib/format.ts
+#, fuzzy
+msgid "Continuing"
+msgstr "Teruskan"
 
 #: src/app/settings/player.tsx
 msgid "Controls"
@@ -1699,6 +1729,7 @@ msgstr "Bawah"
 
 #: src/app/item/_components/actions.tsx src/app/settings/about.tsx
 #: src/components/media/item-menu.tsx
+#: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
 #: src/features/versions/version-list.tsx src/lib/streams/index.ts
 msgid "Download"
@@ -1790,6 +1821,15 @@ msgstr "Setiap penapis dipaparkan sebagai pil di atas senarai versi. Carian iala
 #: src/app/settings/_components/version-settings.tsx
 msgid "Edit"
 msgstr "Sunting"
+
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "Embedded"
+msgstr "Ditambah"
+
+#: src/lib/format.ts
+msgid "Ended"
+msgstr ""
 
 #: src/features/player/controls.tsx
 msgid "Ends at {endsAt}"
@@ -1900,6 +1940,10 @@ msgstr "ExoPlayer, yang menjimatkan bateri, dan mpv untuk video yang tiada penya
 #: src/app/history/page.tsx
 msgid "Export"
 msgstr "Eksport"
+
+#: src/features/player/options.tsx
+msgid "External"
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "Fade"
@@ -3117,10 +3161,10 @@ msgstr "Tiada apa-apa dimainkan di sana."
 msgid "Nothing marked as a favourite yet."
 msgstr "Belum ada yang ditandakan sebagai kegemaran."
 
-#: src/app/discover/page.tsx src/app/live-tv/page.tsx
 #: src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/audio.tsx
 #: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/components/option-menu.tsx
 msgid "Nothing matches."
 msgstr "Tiada yang sepadan."
 
@@ -3582,6 +3626,14 @@ msgstr "Pilih baris yang anda dengar pada {heardAt}."
 #: src/features/versions/version-list.tsx
 msgid "Pick the version to download."
 msgstr "Pilih versi untuk dimuat turun."
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to start: an episode or a whole season"
+msgstr ""
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to stop"
+msgstr ""
 
 #: src/app/settings/player.tsx src/features/player/options.tsx
 #: src/lib/input/actions.ts
@@ -4091,7 +4143,8 @@ msgid "Released"
 msgstr "Dikeluarkan"
 
 #: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
-msgid "Remember picks per show"
+#, fuzzy
+msgid "Remember picks"
 msgstr "Ingat pilihan mengikut rancangan"
 
 #: src/app/live-tv/_components/channel-details.tsx
@@ -4409,11 +4462,10 @@ msgstr "SDH"
 msgid "SDH, with sounds described"
 msgstr "SDH, dengan penerangan bunyi"
 
-#: src/app/discover/page.tsx src/app/search/page.tsx
-#: src/app/settings/_components/licenses.tsx
+#: src/app/search/page.tsx src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
-#: src/components/shell/layout.tsx src/features/community/browser.tsx
-#: src/lib/input/actions.ts
+#: src/components/option-menu.tsx src/components/shell/layout.tsx
+#: src/features/community/browser.tsx src/lib/input/actions.ts
 msgid "Search"
 msgstr "Cari"
 
@@ -4445,8 +4497,13 @@ msgstr "Carian"
 msgid "Searching"
 msgstr "Mencari"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Season {season}"
+msgstr "Musim {season}"
+
+#: src/app/item/_components/seasons.tsx
+#, fuzzy
+msgid "Seasons"
 msgstr "Musim {season}"
 
 #: src/components/media/item-menu.tsx
@@ -4885,7 +4942,7 @@ msgstr "Ruang"
 msgid "Space to use"
 msgstr "Ruang untuk digunakan"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Specials"
 msgstr "Istimewa"
 
@@ -4953,6 +5010,11 @@ msgstr "Stereo"
 #: src/lib/input/keys.ts
 msgid "Stop"
 msgstr "Henti"
+
+#: src/features/downloads/choose-episodes.tsx
+#, fuzzy
+msgid "Stop choosing"
+msgstr "Berhenti mendengar"
 
 #: src/app/search/page.tsx
 msgid "Stop listening"
@@ -5068,7 +5130,8 @@ msgid "Subtitles the version marks as default or forced, in your language when i
 msgstr "Sarikata yang ditandakan sebagai lalai atau paksaan oleh versi."
 
 #: src/app/settings/subtitles.tsx
-msgid "Subtitles you pick or turn off while watching a show stay that way for its other episodes. Picking what the settings above would show forgets it."
+#, fuzzy
+msgid "Subtitles you pick or turn off stay that way the next time you watch that title, and in a show's other episodes. Picking what the settings above would show forgets it."
 msgstr "Sari kata yang anda pilih atau matikan semasa menonton rancangan akan kekal sedemikian untuk episod yang lain. Pemilihan tetapan di atas akan melupakannya."
 
 #: src/features/player/keys.ts
@@ -5179,6 +5242,11 @@ msgstr "Ketik untuk membuka kunci"
 #: src/features/player/subtitle-sync.tsx
 msgid "Tap when you hear a line and when its subtitle shows, in either order."
 msgstr "Ketik apabila anda mendengar dialog dan apabila sarikata dipaparkan."
+
+#. An episode whose title is still to be announced
+#: src/lib/format.ts
+msgid "TBA"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -5493,6 +5561,11 @@ msgstr "pemain TV gagal ({code})"
 #: src/lib/streams/index.ts
 msgid "The usenet servers refused the sign-in"
 msgstr "Pelayan Usenet menolak log masuk"
+
+#. Follows "Playback failed:"
+#: src/lib/playback/use-player.ts
+msgid "the version played a short clip instead of the title"
+msgstr ""
 
 #: src/lib/playback/player-choice.ts
 msgid "the video app Android picks"
@@ -5872,7 +5945,7 @@ msgstr "Batal gugur rancangan"
 msgid "Unfinished"
 msgstr "Belum selesai"
 
-#: src/lib/playback/controller.ts
+#: src/features/player/options.tsx src/lib/playback/controller.ts
 msgid "Unknown language"
 msgstr "Bahasa tidak diketahui"
 
@@ -6327,7 +6400,8 @@ msgid "Whether the bar at the bottom, and tabs along the top, name each page."
 msgstr "Sama ada bar di bahagian bawah dan tab di bahagian atas memaparkan nama halaman."
 
 #: src/app/settings/interface.tsx
-msgid "Whether the rail names each page only while you're in it, or all the time."
+#, fuzzy
+msgid "Whether the rail names each page only while you're in it, all the time, or never."
 msgstr "Sama ada rel memaparkan nama setiap halaman hanya semasa anda berada di dalamnya, atau sepanjang masa."
 
 #: src/app/settings/interface.tsx

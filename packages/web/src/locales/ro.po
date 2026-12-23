@@ -50,6 +50,11 @@ msgstr "{packCount, plural, one {# pachet} other {# pachete}}"
 msgid "{count, plural, one {# second} other {# seconds}}"
 msgstr "{count, plural, one {# secundă} other {# secunde}}"
 
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "{count, plural, one {# subtitle} other {# subtitles}}"
+msgstr "{count, plural, one {# titlu} other {# titluri}}"
+
 #: src/features/playlists/playlists.tsx
 msgid "{count, plural, one {# title} other {# titles}}"
 msgstr "{count, plural, one {# titlu} other {# titluri}}"
@@ -93,6 +98,7 @@ msgstr "{episodeCount, plural, one {# episod văzut} other {# episoade văzute}}
 
 #: src/app/downloads/page.tsx src/app/history/page.tsx
 #: src/app/item/_components/seasons.tsx
+#: src/features/downloads/choose-episodes.tsx
 msgid "{episodeCount, plural, one {# episode} other {# episodes}}"
 msgstr "{episodeCount, plural, one {# episod} other {# episoade}}"
 
@@ -158,7 +164,13 @@ msgstr "{inProgress, plural, one {# în curs} other {# în curs}}"
 msgid "{key} is taken by {taken}"
 msgstr "{key} e luat de {taken}"
 
-#: src/app/downloads/page.tsx src/app/live-tv/_components/channel-details.tsx
+#: src/components/filter-bar.tsx
+#, fuzzy
+msgid "{label}: {shown}"
+msgstr "Acum: {shown}"
+
+#: src/app/downloads/page.tsx src/app/home/page.tsx
+#: src/app/live-tv/_components/channel-details.tsx
 #: src/components/media/card-preview.tsx src/components/media/episodes.tsx
 msgid "{left} left"
 msgstr "{left} rămas"
@@ -227,6 +239,11 @@ msgstr ""
 #: src/app/settings/streaming.tsx
 msgid "{network} (not connected)"
 msgstr ""
+
+#: src/components/media/episodes.tsx
+#, fuzzy
+msgid "{number}. {name}"
+msgstr "{name} al tău"
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "{off} off"
@@ -335,7 +352,8 @@ msgstr ""
 
 #. Each {name} is written in the player link as it is here.
 #: src/app/settings/player.tsx
-msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
+#, fuzzy
+msgid "{url} is the stream address, {encodedUrl} the same address URL-encoded, {scheme} its scheme, {filename} the file's name, {subtitles} each external subtitle (its parameter repeats per file), {srt} the one your settings start with, as SRT, {title} the title with the episode, {position} the second to start at ({positionMs} in milliseconds), and {returnUrl} a link back here for a player that reports where it stopped. Values other than {url} are URL-encoded. After intent://, {url} goes without its scheme."
 msgstr "{url} este adresa fluxului, {encodedUrl} este aceeași adresă codificată pentru URL, {scheme} este protocolul acesteia, {filename} este numele fișierului, {subtitles} reprezintă fiecare subtitrare externă (parametrul se repetă pentru fiecare fișier), {title} este titlul împreună cu episodul, {position} este secunda de la care începe redarea ({positionMs} în milisecunde), iar {returnUrl} este un link înapoi către această pagină, folosit de un player care transmite poziția la care s-a oprit redarea. Toate valorile, cu excepția lui {url}, sunt codificate pentru URL. După intent://, {url} este inclus fără protocol."
 
 #: src/app/settings/streaming.tsx
@@ -585,7 +603,7 @@ msgstr "Adaugă în lista de redare"
 msgid "Add to this playlist"
 msgstr "Adaugă în această listă de redare"
 
-#: src/features/community/browser.tsx
+#: src/features/community/browser.tsx src/features/player/options.tsx
 msgid "Added"
 msgstr ""
 
@@ -694,7 +712,8 @@ msgid "Always shows subtitles, in your language when the version has them."
 msgstr "Afișează întotdeauna subtitrări, în limba ta când versiunea le are."
 
 #: src/app/settings/audio.tsx
-msgid "An audio track you pick while watching a show sets the language for its other episodes. Picking what the settings above would play forgets it."
+#, fuzzy
+msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
 msgstr "O pistă audio aleasă în timp ce urmărești un serial stabilește limba pentru celelalte episoade ale acestuia. Dacă schimbi setările de mai sus, această alegere se pierde."
 
 #: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
@@ -1140,6 +1159,12 @@ msgstr "Alege un server"
 msgid "Choose a version"
 msgstr "Alege o versiune"
 
+#: src/features/downloads/choose-episodes.tsx
+#: src/features/downloads/download-button.tsx
+#, fuzzy
+msgid "Choose episodes"
+msgstr "Arată episoadele"
+
 #: src/app/settings/cache.tsx src/app/settings/streaming.tsx
 msgid "Clear"
 msgstr "Golește"
@@ -1273,6 +1298,11 @@ msgstr "Continuă"
 #: src/features/player/next-episode.tsx
 msgid "Continue watching"
 msgstr "Continuă vizionarea"
+
+#: src/lib/format.ts
+#, fuzzy
+msgid "Continuing"
+msgstr "Continuă"
 
 #: src/app/settings/player.tsx
 msgid "Controls"
@@ -1719,6 +1749,7 @@ msgstr "Jos"
 
 #: src/app/item/_components/actions.tsx src/app/settings/about.tsx
 #: src/components/media/item-menu.tsx
+#: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
 #: src/features/versions/version-list.tsx src/lib/streams/index.ts
 msgid "Download"
@@ -1811,6 +1842,15 @@ msgstr "Fiecare filtru este afișat ca o etichetă deasupra listei de versiuni. 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Edit"
 msgstr "Editează"
+
+#: src/features/player/options.tsx
+#, fuzzy
+msgid "Embedded"
+msgstr "Data adăugării"
+
+#: src/lib/format.ts
+msgid "Ended"
+msgstr ""
 
 #: src/features/player/controls.tsx
 msgid "Ends at {endsAt}"
@@ -1921,6 +1961,10 @@ msgstr "ExoPlayer, care consumă mai puțină baterie, și mpv pentru videoclipu
 #: src/app/history/page.tsx
 msgid "Export"
 msgstr "Exportă"
+
+#: src/features/player/options.tsx
+msgid "External"
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "Fade"
@@ -3156,10 +3200,10 @@ msgstr "Nu se redă nimic acolo."
 msgid "Nothing marked as a favourite yet."
 msgstr "Încă nu este nimic marcat ca favorit."
 
-#: src/app/discover/page.tsx src/app/live-tv/page.tsx
 #: src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/audio.tsx
 #: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/components/option-menu.tsx
 msgid "Nothing matches."
 msgstr "Nimic nu corespunde."
 
@@ -3628,6 +3672,14 @@ msgstr "Alege replica pe care ai auzit-o la {heardAt}."
 #: src/features/versions/version-list.tsx
 msgid "Pick the version to download."
 msgstr "Alege versiunea de descărcat."
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to start: an episode or a whole season"
+msgstr ""
+
+#: src/features/downloads/choose-episodes.tsx
+msgid "Pick where to stop"
+msgstr ""
 
 #: src/app/settings/player.tsx src/features/player/options.tsx
 #: src/lib/input/actions.ts
@@ -4147,7 +4199,8 @@ msgid "Released"
 msgstr "Lansat"
 
 #: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
-msgid "Remember picks per show"
+#, fuzzy
+msgid "Remember picks"
 msgstr "Reține alegerile pe serial"
 
 #: src/app/live-tv/_components/channel-details.tsx
@@ -4466,11 +4519,10 @@ msgstr "SDH"
 msgid "SDH, with sounds described"
 msgstr "SDH, cu sunetele descrise"
 
-#: src/app/discover/page.tsx src/app/search/page.tsx
-#: src/app/settings/_components/licenses.tsx
+#: src/app/search/page.tsx src/app/settings/_components/licenses.tsx
 #: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
-#: src/components/shell/layout.tsx src/features/community/browser.tsx
-#: src/lib/input/actions.ts
+#: src/components/option-menu.tsx src/components/shell/layout.tsx
+#: src/features/community/browser.tsx src/lib/input/actions.ts
 msgid "Search"
 msgstr "Caută"
 
@@ -4503,8 +4555,13 @@ msgstr "Căutări"
 msgid "Searching"
 msgstr "Se caută"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Season {season}"
+msgstr "Sezonul {season}"
+
+#: src/app/item/_components/seasons.tsx
+#, fuzzy
+msgid "Seasons"
 msgstr "Sezonul {season}"
 
 #: src/components/media/item-menu.tsx
@@ -4945,7 +5002,7 @@ msgstr "Space"
 msgid "Space to use"
 msgstr "Spațiu de folosit"
 
-#: src/features/player/pause-screen.tsx
+#: src/features/player/pause-screen.tsx src/lib/format.ts
 msgid "Specials"
 msgstr "Speciale"
 
@@ -5017,6 +5074,11 @@ msgstr "Stereo"
 #: src/lib/input/keys.ts
 msgid "Stop"
 msgstr "Oprește"
+
+#: src/features/downloads/choose-episodes.tsx
+#, fuzzy
+msgid "Stop choosing"
+msgstr "Oprește ascultarea"
 
 #: src/app/search/page.tsx
 msgid "Stop listening"
@@ -5135,7 +5197,8 @@ msgid "Subtitles the version marks as default or forced, in your language when i
 msgstr "Subtitrările pe care versiunea le marchează ca implicite sau forțate, în limba ta când le are."
 
 #: src/app/settings/subtitles.tsx
-msgid "Subtitles you pick or turn off while watching a show stay that way for its other episodes. Picking what the settings above would show forgets it."
+#, fuzzy
+msgid "Subtitles you pick or turn off stay that way the next time you watch that title, and in a show's other episodes. Picking what the settings above would show forgets it."
 msgstr "Subtitrările pe care le alegi sau le oprești în timp ce urmărești un serial rămân așa pentru celelalte episoade ale acestuia. Dacă alegi ce ar afișa setările de mai sus, această alegere se uită."
 
 #: src/features/player/keys.ts
@@ -5248,6 +5311,11 @@ msgstr "Atinge pentru a debloca"
 #: src/features/player/subtitle-sync.tsx
 msgid "Tap when you hear a line and when its subtitle shows, in either order."
 msgstr "Atinge când auzi o replică și când apare subtitrarea ei, în orice ordine."
+
+#. An episode whose title is still to be announced
+#: src/lib/format.ts
+msgid "TBA"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/app/settings/subtitles.tsx
@@ -5565,6 +5633,11 @@ msgstr "playerul televizorului a eșuat ({code})"
 
 #: src/lib/streams/index.ts
 msgid "The usenet servers refused the sign-in"
+msgstr ""
+
+#. Follows "Playback failed:"
+#: src/lib/playback/use-player.ts
+msgid "the version played a short clip instead of the title"
 msgstr ""
 
 #: src/lib/playback/player-choice.ts
@@ -5957,7 +6030,7 @@ msgstr "Reia serialul"
 msgid "Unfinished"
 msgstr "Neterminat"
 
-#: src/lib/playback/controller.ts
+#: src/features/player/options.tsx src/lib/playback/controller.ts
 msgid "Unknown language"
 msgstr "Limbă necunoscută"
 
@@ -6424,7 +6497,8 @@ msgid "Whether the bar at the bottom, and tabs along the top, name each page."
 msgstr "Dacă bara de jos și filele de sus denumesc fiecare pagină."
 
 #: src/app/settings/interface.tsx
-msgid "Whether the rail names each page only while you're in it, or all the time."
+#, fuzzy
+msgid "Whether the rail names each page only while you're in it, all the time, or never."
 msgstr "Dacă bara laterală denumește fiecare pagină doar cât timp ești în ea sau tot timpul."
 
 #: src/app/settings/interface.tsx
