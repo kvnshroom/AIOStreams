@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.2](https://github.com/Viren070/AIOStreams/compare/desktop-v0.32.1...desktop-v0.32.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **desktop:** fill the screen when maximized over an auto-hidden taskbar ([7cde905](https://github.com/Viren070/AIOStreams/commit/7cde90513382336b64c2b4ab52c737b28babb539))
+
 ## [0.32.1](https://github.com/Viren070/AIOStreams/compare/desktop-v0.32.0...desktop-v0.32.1) (2026-12-15)
 
 
