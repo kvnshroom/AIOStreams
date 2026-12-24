@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.40.0](https://github.com/Viren070/AIOStreams/compare/v2.39.2...v2.40.0) (2026-12-24)
+
+
+### Features
+
+* **presets:** add IlCorsaroViola ([#2101](https://github.com/Viren070/AIOStreams/issues/2101)) ([da43479](https://github.com/Viren070/AIOStreams/commit/da4347984501f7f32ce40e8e7ebaef008dcb1c54))
+
+
+### Bug Fixes
+
+* **deps:** bump ws and minimatch to patch security advisories ([#2230](https://github.com/Viren070/AIOStreams/issues/2230)) ([a12fd7a](https://github.com/Viren070/AIOStreams/commit/a12fd7a216ea6237dc55765e21cbe9f5de0759ca))
+* **http:** update impersonate to v0.1.3 ([cf3a0f4](https://github.com/Viren070/AIOStreams/commit/cf3a0f4e125f1cf519f0e695b41dd7237256c858))
+* **jellyfin:** judge a playback by the title's runtime when it measured far less ([c87f158](https://github.com/Viren070/AIOStreams/commit/c87f1586dc56e19bc39414e2270f9824aa0ae4b5))
+* **jellyfin:** prefer the user's languages among flagged subtitles in Default mode ([041124b](https://github.com/Viren070/AIOStreams/commit/041124bd3385f2150e2f44ed21cd60dddd412d00))
+* **jellyfin:** return a QueryResult from AdditionalParts and a ThemeMediaResult from theme routes ([#2229](https://github.com/Viren070/AIOStreams/issues/2229)) ([421df32](https://github.com/Viren070/AIOStreams/commit/421df32da1c7155a22576391fa314c938ec08727))
+* **jellyfin:** send every episode of a show asked for without a Limit ([1a593f3](https://github.com/Viren070/AIOStreams/commit/1a593f3a2f7cf4989c4ba0cc70533fef8eab6432)), refs [#1905](https://github.com/Viren070/AIOStreams/issues/1905)
+* read only the server's own tags into the build metadata ([919e278](https://github.com/Viren070/AIOStreams/commit/919e278de9209f716b3f83eb4fda98931bdbe980)), refs [#2224](https://github.com/Viren070/AIOStreams/issues/2224)
+
+
+### Performance Improvements
+
+* **ui:** slide the tabs marker with element.animate ([598c0dd](https://github.com/Viren070/AIOStreams/commit/598c0dda193570e38ab8ed068d5fa56e9ac8e1a5))
+
 ## [2.39.2](https://github.com/Viren070/AIOStreams/compare/v2.39.1...v2.39.2) (2026-12-15)
 
 
